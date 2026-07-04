@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BestSeal | Construction Chemicals & Waterproofing Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --charcoal:#23262B; --charcoal-2:#2E3238; --concrete:#A9A296; --concrete-light:#DCD7CC;
+  --paper:#F1EDE4; --paper-2:#E9E3D6; --amber:#E28B2A; --amber-dark:#C6721B;
+  --steel:#3C5A73; --rust:#B5482A; --ink:#23262B; --sub:#5B5952;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.02em;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+a{color:inherit;text-decoration:none;}
+img,svg{display:block;}
+.container{max-width:1180px;margin:0 auto;padding:0 28px;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+.page{display:none;}
+.page.active{display:block;}
+
+.topstrip{background:var(--charcoal);color:var(--concrete-light);font-size:12.5px;letter-spacing:0.03em;}
+.topstrip .container{display:flex;justify-content:space-between;align-items:center;padding-top:9px;padding-bottom:9px;flex-wrap:wrap;gap:6px;}
+.topstrip a{color:var(--amber);font-weight:600;}
+.topstrip .divider{opacity:0.4;margin:0 8px;}
+
+header{background:var(--paper);border-bottom:1px solid var(--paper-2);position:sticky;top:0;z-index:50;}
+.navwrap{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1180px;margin:0 auto;}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-mark{width:38px;height:38px;background:var(--charcoal);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;}
+.logo-mark::after{content:"";position:absolute;inset:6px;border:2px solid var(--amber);}
+.logo-text{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;letter-spacing:0.04em;}
+.logo-text span{color:var(--amber);}
+.logo-sub{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:var(--sub);display:block;margin-top:1px;}
+nav ul{list-style:none;display:flex;gap:34px;}
+nav a{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--charcoal);position:relative;padding:4px 0;cursor:pointer;}
+nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--amber);transition:width .2s;}
+nav a:hover::after{width:100%;}
+nav a.active{color:var(--amber-dark);}
+nav a.active::after{width:100%;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:0.06em;transition:transform .15s, background .15s;}
+.btn-amber{background:var(--amber);color:var(--charcoal);}
+.btn-amber:hover{background:var(--amber-dark);transform:translateY(-1px);}
+.btn-outline{border:2px solid var(--charcoal);color:var(--charcoal);}
+.btn-outline:hover{background:var(--charcoal);color:var(--paper);}
+.btn-ghost-light{border:2px solid rgba(241,237,228,0.4);color:var(--paper);}
+.btn-ghost-light:hover{border-color:var(--amber);color:var(--amber);}
+.navcta{display:flex;gap:12px;align-items:center;}
+.navphone{display:flex;flex-direction:column;text-align:right;font-size:13px;}
+.navphone b{font-family:'IBM Plex Mono',monospace;font-size:15px;}
+
+/* Hamburger */
+.hamburger{display:none;width:40px;height:40px;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex-shrink:0;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--charcoal);transition:transform .2s, opacity .2s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* Mobile nav drawer */
+.mobile-nav{display:none;background:var(--paper);border-top:1px solid var(--paper-2);padding:16px 20px 20px;}
+.mobile-nav.open{display:block;}
+.mobile-nav ul{list-style:none;display:flex;flex-direction:column;}
+.mobile-nav a{display:block;padding:14px 4px;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--charcoal);border-bottom:1px solid var(--paper-2);}
+.mobile-nav a.active{color:var(--amber-dark);}
+
+.pagebanner{background:var(--charcoal);color:var(--paper);padding:56px 0;position:relative;overflow:hidden;}
+.pagebanner::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(135deg, rgba(226,139,42,0.05) 0 2px, transparent 2px 26px);pointer-events:none;}
+.pagebanner .container{position:relative;}
+.pagebanner .crumb{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.1em;color:var(--amber);margin-bottom:12px;display:block;text-transform:uppercase;}
+.pagebanner h1{font-size:40px;}
+.pagebanner p{color:var(--concrete-light);margin-top:12px;max-width:560px;font-size:15px;}
+
+.hero{background:var(--charcoal);color:var(--paper);position:relative;overflow:hidden;padding:76px 0;}
+.hero::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(135deg, rgba(226,139,42,0.05) 0 2px, transparent 2px 26px);pointer-events:none;}
+.hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:50px;align-items:center;position:relative;}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;color:var(--amber);margin-bottom:22px;}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--amber);}
+.hero h1{font-size:56px;line-height:1.03;font-weight:700;margin-bottom:22px;}
+.hero h1 em{font-style:normal;color:var(--amber);}
+.hero p.lead{font-size:17px;color:var(--concrete-light);max-width:480px;margin-bottom:34px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:46px;}
+
+.specstrip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(241,237,228,0.18);background:rgba(255,255,255,0.03);}
+.specstrip .spec{padding:16px 18px;border-right:1px solid rgba(241,237,228,0.18);}
+.specstrip .spec:last-child{border-right:none;}
+.specstrip .spec label{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--concrete);text-transform:uppercase;margin-bottom:6px;}
+.specstrip .spec value{display:block;font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;color:var(--paper);}
+.specstrip .spec value small{font-size:12px;color:var(--amber);margin-left:2px;}
+
+.hero-card{background:var(--paper);color:var(--charcoal);position:relative;box-shadow:0 30px 60px rgba(0,0,0,0.35);}
+.hero-card-top{background:var(--charcoal);color:var(--paper);padding:16px 22px;display:flex;justify-content:space-between;align-items:center;}
+.hero-card-top .code{font-family:'IBM Plex Mono',monospace;color:var(--amber);font-weight:600;font-size:13px;}
+.hero-card-body{padding:26px 22px 22px;}
+.hero-card-body h3{font-size:22px;margin-bottom:6px;}
+.hero-card-body .cat{font-size:12px;color:var(--steel);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:14px;display:block;}
+.hero-card-body p{font-size:14px;color:var(--sub);margin-bottom:18px;}
+.mini-spec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.mini-spec div{background:var(--paper-2);padding:10px 12px;}
+.mini-spec label{display:block;font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px;}
+.mini-spec value{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;}
+
+.statsbar{background:var(--amber);color:var(--charcoal);}
+.statsgrid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:30px 0;}
+.statsgrid div{border-right:1px solid rgba(35,38,43,0.2);padding:0 10px;}
+.statsgrid div:last-child{border-right:none;}
+.statsgrid b{display:block;font-family:'Oswald',sans-serif;font-size:34px;font-weight:700;}
+.statsgrid span{font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;}
+
+section.block{padding:88px 0;}
+.section-head{max-width:640px;margin-bottom:52px;}
+.section-head .eyebrow{color:var(--rust);}
+.section-head .eyebrow::before{background:var(--rust);}
+.section-head h2{font-size:38px;color:var(--charcoal);margin-bottom:14px;}
+.section-head p{color:var(--sub);font-size:15.5px;}
+.section-light{background:var(--paper);}
+.section-dark{background:var(--charcoal);color:var(--paper);}
+.section-dark .section-head h2{color:var(--paper);}
+.section-dark .section-head p{color:var(--concrete-light);}
+
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--paper-2);}
+.cat-card{background:var(--paper);padding:32px 28px;transition:background .2s;}
+.cat-card:hover{background:#fff;}
+.cat-icon{width:44px;height:44px;margin-bottom:20px;color:var(--steel);}
+.cat-card h3{font-size:19px;margin-bottom:8px;color:var(--charcoal);}
+.cat-card .range{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--amber-dark);font-weight:600;letter-spacing:0.06em;display:block;margin-bottom:12px;}
+.cat-card p{font-size:13.5px;color:var(--sub);margin-bottom:16px;}
+.cat-card .catlink{font-size:12px;font-weight:700;color:var(--charcoal);text-transform:uppercase;letter-spacing:0.05em;display:inline-block;margin-top:6px;cursor:pointer;}
+.cat-card .catlink:hover{color:var(--amber-dark);}
+
+.filterbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px;}
+.chip{padding:9px 18px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;background:var(--paper-2);color:var(--sub);cursor:pointer;}
+.chip.active{background:var(--charcoal);color:var(--amber);}
+.catblock{margin-bottom:64px;}
+.catblock-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px;border-bottom:2px solid var(--charcoal);padding-bottom:14px;}
+.catblock-head h3{font-size:24px;color:var(--charcoal);}
+.catblock-head span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--amber-dark);font-weight:600;}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.prod-card{background:#fff;border:1px solid var(--paper-2);display:flex;flex-direction:column;}
+.prod-top{padding:20px 20px 0;flex:1;}
+.prod-top .tag{font-size:11px;font-weight:700;color:var(--steel);text-transform:uppercase;letter-spacing:0.05em;}
+.prod-top .code{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--amber-dark);font-weight:600;float:right;}
+.prod-top h3{font-size:19px;margin:10px 0 8px;clear:both;color:var(--charcoal);}
+.prod-top p{font-size:13.5px;color:var(--sub);margin-bottom:18px;}
+.prod-spec{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--paper-2);}
+.prod-spec div{padding:12px 10px;border-right:1px solid var(--paper-2);}
+.prod-spec div:last-child{border-right:none;}
+.prod-spec label{display:block;font-size:9.5px;color:var(--sub);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px;}
+.prod-spec value{font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;}
+.prod-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--paper-2);}
+.prod-foot a{font-size:12.5px;font-weight:700;color:var(--charcoal);text-transform:uppercase;letter-spacing:0.04em;cursor:pointer;}
+.prod-foot a:hover{color:var(--amber-dark);}
+.catalog-cta{margin-top:44px;display:flex;justify-content:center;}
+
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(241,237,228,0.15);}
+.why-card{background:var(--charcoal-2);padding:30px 26px;}
+.why-card .num{font-family:'IBM Plex Mono',monospace;color:var(--amber);font-size:13px;font-weight:600;margin-bottom:16px;display:block;}
+.why-card h3{font-size:17px;margin-bottom:10px;}
+.why-card p{font-size:13.5px;color:var(--concrete-light);}
+
+.app-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--paper-2);}
+.app-item{background:var(--paper);padding:26px 18px;text-align:center;}
+.app-item svg{width:34px;height:34px;margin:0 auto 14px;color:var(--rust);}
+.app-item h4{font-size:13.5px;letter-spacing:0.03em;}
+
+.app-detail{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--paper-2);margin-bottom:2px;}
+.app-detail-card{background:#fff;padding:36px;}
+.app-detail-card .idx{font-family:'IBM Plex Mono',monospace;color:var(--amber-dark);font-size:12px;font-weight:600;letter-spacing:0.08em;display:block;margin-bottom:14px;}
+.app-detail-card h3{font-size:22px;color:var(--charcoal);margin-bottom:12px;}
+.app-detail-card p{font-size:14.5px;color:var(--sub);margin-bottom:18px;}
+.usedwith{display:flex;flex-wrap:wrap;gap:8px;}
+.usedwith span{font-family:'IBM Plex Mono',monospace;font-size:11px;background:var(--paper-2);padding:6px 10px;color:var(--steel);font-weight:600;}
+
+.story-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;}
+.story-grid p{color:var(--sub);font-size:15px;margin-bottom:16px;}
+.certs{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;}
+.certs span{background:var(--paper-2);padding:10px 16px;font-size:12.5px;font-weight:700;color:var(--charcoal);letter-spacing:0.04em;}
+.timeline{border-left:2px solid var(--paper-2);padding-left:28px;}
+.timeline-item{position:relative;padding-bottom:34px;}
+.timeline-item:last-child{padding-bottom:0;}
+.timeline-item::before{content:"";position:absolute;left:-33px;top:4px;width:10px;height:10px;background:var(--amber);border-radius:50%;}
+.timeline-item .yr{font-family:'IBM Plex Mono',monospace;color:var(--amber-dark);font-weight:600;font-size:13px;display:block;margin-bottom:4px;}
+.timeline-item h4{font-size:16px;margin-bottom:4px;color:var(--charcoal);}
+.timeline-item p{font-size:13.5px;color:var(--sub);}
+
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border:1px solid var(--paper-2);}
+.contact-info{background:var(--charcoal);color:var(--paper);padding:48px 42px;}
+.contact-info h2{font-size:28px;margin-bottom:16px;}
+.contact-info p{color:var(--concrete-light);font-size:14.5px;margin-bottom:32px;}
+.contact-row{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start;}
+.contact-row svg{width:20px;height:20px;color:var(--amber);flex-shrink:0;margin-top:2px;}
+.contact-row label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--concrete);margin-bottom:3px;}
+.contact-row b{font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;}
+.contact-form{padding:48px 42px;}
+.contact-form h3{font-size:14px;color:var(--sub);margin-bottom:24px;letter-spacing:0.06em;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-field{display:flex;flex-direction:column;gap:6px;}
+.form-field.full{grid-column:1/-1;}
+.form-field label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--sub);}
+.form-field input,.form-field select,.form-field textarea{border:1px solid var(--paper-2);background:var(--paper);padding:11px 12px;font-size:14px;font-family:inherit;color:var(--ink);}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:none;border-color:var(--amber);background:#fff;}
+.form-field textarea{resize:vertical;min-height:80px;}
+.contact-form button{width:100%;margin-top:6px;padding:14px;}
+
+.ctabanner{background:var(--amber);padding:56px 0;text-align:center;}
+.ctabanner h2{color:var(--charcoal);font-size:30px;margin-bottom:10px;}
+.ctabanner p{color:var(--charcoal-2);margin-bottom:24px;font-size:15px;}
+.ctabanner .btn-outline{border-color:var(--charcoal);}
+.ctabanner a{cursor:pointer;}
+
+footer{background:var(--charcoal-2);color:var(--concrete-light);padding:56px 0 26px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+.footer-brand .logo-text{color:var(--paper);}
+.footer-brand p{font-size:13.5px;margin-top:16px;color:var(--concrete);max-width:280px;}
+footer h4{font-size:12.5px;text-transform:uppercase;letter-spacing:0.06em;color:var(--paper);margin-bottom:18px;}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
+footer ul a{font-size:13.5px;color:var(--concrete-light);cursor:pointer;}
+footer ul a:hover{color:var(--amber);}
+.footer-bottom{border-top:1px solid rgba(241,237,228,0.12);padding-top:22px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--concrete);flex-wrap:wrap;gap:10px;}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}*{transition:none !important;}}
+
+@media (max-width:1000px){
+  nav{display:none;}
+  .hamburger{display:flex;}
+  .navwrap{padding:14px 20px;}
+  .hero-grid{grid-template-columns:1fr;}
+  .cat-grid,.prod-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .app-strip{grid-template-columns:repeat(3,1fr);}
+  .statsgrid{grid-template-columns:repeat(2,1fr);gap:20px 0;}
+  .statsgrid div:nth-child(2){border-right:none;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .story-grid{grid-template-columns:1fr;}
+  .app-detail{grid-template-columns:1fr;}
+}
+@media (max-width:640px){
+  .container{padding:0 18px;}
+  .topstrip .container{flex-direction:column;align-items:flex-start;gap:4px;font-size:11.5px;}
+  .logo-text{font-size:19px;}
+  .logo-mark{width:34px;height:34px;}
+  .navcta{gap:8px;}
+  .navcta .btn-amber{padding:10px 14px;font-size:12px;}
+  .hero{padding:44px 0;}
+  .hero h1{font-size:32px;}
+  .hero p.lead{font-size:15px;}
+  .hero-actions{gap:10px;}
+  .hero-actions .btn{width:100%;justify-content:center;}
+  .pagebanner{padding:38px 0;}
+  .pagebanner h1{font-size:27px;}
+  .specstrip{grid-template-columns:repeat(2,1fr);}
+  .specstrip .spec:nth-child(2){border-right:none;}
+  .specstrip .spec{padding:12px 14px;}
+  section.block{padding:52px 0;}
+  .section-head h2{font-size:26px;}
+  .cat-grid,.prod-grid,.why-grid,.app-strip{grid-template-columns:1fr;}
+  .statsgrid{grid-template-columns:repeat(2,1fr);padding:22px 0;}
+  .statsgrid b{font-size:26px;}
+  .form-row{grid-template-columns:1fr;}
+  .navcta .navphone{display:none;}
+  .footer-grid{grid-template-columns:1fr;gap:28px;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+  .contact-info,.contact-form{padding:32px 22px;}
+  .filterbar{gap:8px;}
+  .chip{padding:10px 14px;font-size:11.5px;}
+  .catblock-head{flex-direction:column;align-items:flex-start;gap:6px;}
+  .ctabanner{padding:40px 0;}
+  .ctabanner h2{font-size:24px;}
+  .btn{padding:13px 20px;}
+  .mobile-nav a{padding:16px 4px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topstrip">
+  <div class="container">
+    <div>ISO 9001 Certified Manufacturing <span class="divider">|</span> Nationwide Dealer Network</div>
+    <div>Technical Helpline: <a href="tel:0312427163">0312 4271 63</a> <span class="divider">|</span> <a data-goto="contact">Request Bulk Quote</a></div>
+  </div>
+</div>
+
+<header>
+  <div class="navwrap">
+    <div class="logo" data-goto="home">
+      <div class="logo-mark"></div>
+      <div>
+        <div class="logo-text">BEST<span>SEAL</span></div>
+        <span class="logo-sub">CONSTRUCTION CHEMICALS</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a data-goto="home" class="navlink">Home</a></li>
+        <li><a data-goto="products" class="navlink">Products</a></li>
+        <li><a data-goto="applications" class="navlink">Applications</a></li>
+        <li><a data-goto="about" class="navlink">About</a></li>
+        <li><a data-goto="contact" class="navlink">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="navcta">
+      <div class="navphone">
+        <span style="color:var(--sub);">Call for pricing</span>
+        <b>0312-4271163</b>
+      </div>
+      <a data-goto="contact" class="btn btn-amber">Get Quote</a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a data-goto="home" class="navlink-mobile">Home</a></li>
+      <li><a data-goto="products" class="navlink-mobile">Products</a></li>
+      <li><a data-goto="applications" class="navlink-mobile">Applications</a></li>
+      <li><a data-goto="about" class="navlink-mobile">About</a></li>
+      <li><a data-goto="contact" class="navlink-mobile">Contact</a></li>
+    </ul>
+    <a href="tel:0312427163" class="btn btn-outline" style="width:100%;justify-content:center;margin-top:8px;">Call 0312-4271163</a>
+  </div>
+</header>
+
+<main id="page-home" class="page">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">BS · TECHNICAL DATA SHEET SERIES</div>
+        <h1>Engineered to <em>seal.</em><br>Built to <em>last.</em></h1>
+        <p class="lead">BestSeal manufactures waterproofing compounds, sealants, admixtures and industrial flooring systems for contractors, dealers and infrastructure projects across the country.</p>
+        <div class="hero-actions">
+          <a data-goto="products" class="btn btn-amber">Browse Full Catalog</a>
+          <a href="tel:0312427163" class="btn btn-ghost-light">Call 0312-4271163</a>
+        </div>
+        <div class="specstrip">
+          <div class="spec"><label>Product Lines</label><value>06</value></div>
+          <div class="spec"><label>SKUs Listed</label><value>40<small>+</small></value></div>
+          <div class="spec"><label>Coverage</label><value>Nationwide</value></div>
+          <div class="spec"><label>Order Type</label><value>B2B / Bulk</value></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <span class="code">BS-101 / TDS</span>
+          <span style="font-size:11px;color:var(--concrete);text-transform:uppercase;letter-spacing:0.06em;">Featured Product</span>
+        </div>
+        <div class="hero-card-body">
+          <span class="cat">Waterproofing Coating</span>
+          <h3>AquaShield Elastomeric</h3>
+          <p>Single-component, UV-stable liquid membrane for roofs, terraces and water tanks. Crack-bridging up to 2mm.</p>
+          <div class="mini-spec">
+            <div><label>Coverage Rate</label><value>1.2 kg/m²</value></div>
+            <div><label>Cure Time</label><value>24 hrs</value></div>
+            <div><label>Packaging</label><value>20 / 5 kg</value></div>
+            <div><label>Application</label><value>Roller / Spray</value></div>
+          </div>
+          <a data-goto="contact" class="btn btn-outline" style="width:100%;justify-content:center;">Request Datasheet</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="statsbar">
+    <div class="container statsgrid">
+      <div><b>15+</b><span>Years in Chemicals</span></div>
+      <div><b>40+</b><span>Active Products</span></div>
+      <div><b>300+</b><span>Dealer Partners</span></div>
+      <div><b>1,000+</b><span>Sites Supplied</span></div>
+    </div>
+  </div>
+
+  <section class="block section-light">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">PRODUCT RANGE</div>
+        <h2>Six Categories. One Standard.</h2>
+        <p>Every BestSeal product is grouped under a coded series so contractors and dealers can specify, reorder and cross-reference with confidence.</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c-3 4-6 7-6 11a6 6 0 0 0 12 0c0-4-3-7-6-11z"/></svg>
+          <span class="range">BS-100 SERIES</span>
+          <h3>Waterproofing Coatings</h3>
+          <p>Elastomeric, crystalline and bituminous membranes for roofs, basements and water-retaining structures.</p>
+          <a class="catlink" data-goto="products" data-cat="waterproofing">View Products →</a>
+        </div>
+        <div class="cat-card">
+          <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h4l2-7 4 14 2-7h4"/></svg>
+          <span class="range">BS-200 SERIES</span>
+          <h3>Sealants &amp; Adhesives</h3>
+          <p>PU, silicone and epoxy-based sealants and structural bonding adhesives for joints and facades.</p>
+          <a class="catlink" data-goto="products" data-cat="sealants">View Products →</a>
+        </div>
+        <div class="cat-card">
+          <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/></svg>
+          <span class="range">BS-300 SERIES</span>
+          <h3>Concrete Admixtures</h3>
+          <p>Superplasticizers, retarders and anti-freeze compounds for ready-mix and precast operations.</p>
+          <a class="catlink" data-goto="products" data-cat="admixtures">View Products →</a>
+        </div>
+        <div class="cat-card">
+          <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>
+          <span class="range">BS-400 SERIES</span>
+          <h3>Tile Fixing &amp; Grouts</h3>
+          <p>High-bond tile adhesives and epoxy grouts for floors, facades and wet areas.</p>
+          <a class="catlink" data-goto="products" data-cat="tile">View Products →</a>
+        </div>
+        <div class="cat-card">
+          <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18M5 20V9l7-5 7 5v11"/></svg>
+          <span class="range">BS-500 SERIES</span>
+          <h3>Epoxy &amp; Industrial Flooring</h3>
+          <p>Self-levelling epoxy and PU coatings for warehouses, factories and parking structures.</p>
+          <a class="catlink" data-goto="products" data-cat="flooring">View Products →</a>
+        </div>
+        <div class="cat-card">
+          <svg class="cat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/></svg>
+          <span class="range">BS-600 SERIES</span>
+          <h3>Repair &amp; Rehabilitation Mortars</h3>
+          <p>Structural repair mortars and non-shrink grouts for infrastructure rehabilitation.</p>
+          <a class="catlink" data-goto="products" data-cat="repair">View Products →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block section-dark">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">WHY BESTSEAL</div>
+        <h2>Built for Contractors &amp; Dealers</h2>
+        <p>We supply direct-to-site and through a nationwide dealer network. <a data-goto="about" style="color:var(--amber);font-weight:600;">Read more about us →</a></p>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><span class="num">01</span><h3>Bulk &amp; B2B Pricing</h3><p>Tiered pricing for contractors, dealers and project-based bulk orders.</p></div>
+      <div class="why-card"><span class="num">02</span><h3>On-Site Technical Support</h3><p>Application guidance and troubleshooting from our field engineers.</p></div>
+      <div class="why-card"><span class="num">03</span><h3>Consistent Batch Quality</h3><p>ISO-certified production with batch-level quality control and traceability.</p></div>
+      <div class="why-card"><span class="num">04</span><h3>Nationwide Delivery</h3><p>Dispatch to project sites and dealer warehouses across the country.</p></div>
+    </div>
+  </section>
+
+  <section class="block section-light">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">APPLICATIONS</div>
+        <h2>Where BestSeal Is Used</h2>
+        <p>From residential basements to large-scale infrastructure. <a data-goto="applications" style="color:var(--steel);font-weight:600;">See all applications →</a></p>
+      </div>
+    </div>
+    <div class="app-strip">
+      <div class="app-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V10l7-6 7 6v11"/></svg><h4>Roofs &amp; Terraces</h4></div>
+      <div class="app-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 14h16"/></svg><h4>Basements</h4></div>
+      <div class="app-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3v18M18 3v18M3 9h18M3 15h18"/></svg><h4>Bathrooms &amp; Wet Areas</h4></div>
+      <div class="app-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="18" height="10"/><path d="M7 8V5h10v3"/></svg><h4>Industrial Floors</h4></div>
+      <div class="app-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 17l5-7 5 7M12 17l5-10 5 10M2 17h20"/></svg><h4>Bridges &amp; Infrastructure</h4></div>
+    </div>
+  </section>
+
+  <div class="ctabanner">
+    <div class="container">
+      <h2>Need Pricing for a Project?</h2>
+      <p>Talk to our technical team about your site requirements — bulk pricing available for contractors and dealers.</p>
+      <a data-goto="contact" class="btn btn-outline">Request a Quote</a>
+    </div>
+  </div>
+
+</main>
+
+<main id="page-products" class="page">
+
+  <div class="pagebanner">
+    <div class="container">
+      <span class="crumb">BS · FULL PRODUCT CATALOG</span>
+      <h1>Product Catalog</h1>
+      <p>Six coded series covering waterproofing, bonding, admixtures, flooring and repair. Full technical data sheets and MSDS available on request.</p>
+    </div>
+  </div>
+
+  <section class="block section-light">
+    <div class="container">
+
+      <div class="filterbar">
+        <span class="chip" data-cat="all">All Categories</span>
+        <span class="chip" data-cat="waterproofing">Waterproofing</span>
+        <span class="chip" data-cat="sealants">Sealants</span>
+        <span class="chip" data-cat="admixtures">Admixtures</span>
+        <span class="chip" data-cat="tile">Tile &amp; Grout</span>
+        <span class="chip" data-cat="flooring">Flooring</span>
+        <span class="chip" data-cat="repair">Repair Mortars</span>
+      </div>
+
+      <div class="catblock" id="waterproofing">
+        <div class="catblock-head"><h3>Waterproofing Coatings</h3><span>BS-100 SERIES</span></div>
+        <div class="prod-grid">
+          <div class="prod-card"><div class="prod-top"><span class="tag">Waterproofing</span><span class="code">BS-101</span><h3>AquaShield Elastomeric</h3><p>UV-stable liquid membrane for roofs, terraces and water tanks. Crack-bridging up to 2mm.</p></div><div class="prod-spec"><div><label>Coverage</label><value>1.2 kg/m²</value></div><div><label>Pack</label><value>20/5 kg</value></div><div><label>Cure</label><value>24 hrs</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+          <div class="prod-card"><div class="prod-top"><span class="tag">Waterproofing</span><span class="code">BS-108</span><h3>CrystalCure</h3><p>Crystalline waterproofing slurry that penetrates and seals concrete capillaries from within.</p></div><div class="prod-spec"><div><label>Coverage</label><value>1.5 kg/m²</value></div><div><label>Pack</label><value>25 kg</value></div><div><label>Cure</label><value>7 days</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+          <div class="prod-card"><div class="prod-top"><span class="tag">Waterproofing</span><span class="code">BS-114</span><h3>PolyGuard Bituminous</h3><p>Torch-applied bituminous membrane for foundations, basements and below-grade structures.</p></div><div class="prod-spec"><div><label>Thickness</label><value>3–4 mm</value></div><div><label>Pack</label><value>Rolls</value></div><div><label>Lap</label><value>100 mm</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+        </div>
+      </div>
+
+      <div class="catblock" id="sealants">
+        <div class="catblock-head"><h3>Sealants &amp; Adhesives</h3><span>BS-200 SERIES</span></div>
+        <div class="prod-grid">
+          <div class="prod-card"><div class="prod-top"><span class="tag">Sealants</span><span class="code">BS-205</span><h3>FlexJoint PU</h3><p>One-part polyurethane sealant for movement joints in pavements and facades.</p></div><div class="prod-spec"><div><label>Movement</label><value>±25%</value></div><div><label>Pack</label><value>600 ml</value></div><div><label>Tack-Free</label><value>90 min</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+          <div class="prod-card"><div class="prod-top"><span class="tag">Sealants</span><span class="code">BS-212</span><h3>StructoBond Epoxy</h3><p>High-strength structural epoxy adhesive for concrete-to-concrete and steel bonding.</p></div><div class="prod-spec"><div><label>Strength</label><value>25 MPa</value></div><div><label>Pack</label><value>2 kg kit</value></div><div><label>Pot Life</label><value>40 min</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+          <div class="prod-card"><div class="prod-top"><span class="tag">Sealants</span><span class="code">BS-220</span><h3>SilaSeal Silicone</h3><p>Weatherproof neutral-cure silicone sealant for glazing, facades and expansion joints.</p></div><div class="prod-spec"><div><label>Movement</label><value>±20%</value></div><div><label>Pack</label><value>300 ml</value></div><div><label>Tack-Free</label><value>20 min</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+        </div>
+      </div>
+
+      <div class="catblock" id="admixtures">
+        <div class="catblock-head"><h3>Concrete Admixtures</h3><span>BS-300 SERIES</span></div>
+        <div class="prod-grid">
+          <div class="prod-card"><div class="prod-top"><span class="tag">Admixtures</span><span class="code">BS-301</span><h3>FlowMax SP</h3><p>Polycarboxylate superplasticizer for high-workability, low water-cement ratio concrete.</p></div><div class="prod-spec"><div><label>Dosage</label><value>0.6–1.2%</value></div><div><label>Pack</label><value>210 kg</value></div><div><label>Form</label><value>Liquid</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+          <div class="prod-card"><div class="prod-top"><span class="tag">Admixtures</span><span class="code">BS-309</span><h3>SetControl Retarder</h3><p>Hydration-control admixture for hot-weather concreting and long-haul ready-mix.</p></div><div class="prod-spec"><div><label>Dosage</label><value>0.2–0.5%</value></div><div><label>Pack</label><value>210 kg</value></div><div><label>Form</label><value>Liquid</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+          <div class="prod-card"><div class="prod-top"><span class="tag">Admixtures</span><span class="code">BS-315</span><h3>FrostGuard</h3><p>Anti-freeze admixture that protects fresh concrete during cold-weather placement.</p></div><div class="prod-spec"><div><label>Dosage</label><value>1–3%</value></div><div><label>Pack</label><value>210 kg</value></div><div><label>Form</label><value>Liquid</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+        </div>
+      </div>
+
+      <div class="catblock" id="tile">
+        <div class="catblock-head"><h3>Tile Fixing &amp; Grouts</h3><span>BS-400 SERIES</span></div>
+        <div class="prod-grid">
+          <div class="prod-card"><div class="prod-top"><span class="tag">Tile &amp; Grout</span><span class="code">BS-401</span><h3>TileFix Pro</h3><p>Polymer-modified cementitious adhesive for ceramic, porcelain and stone tiles.</p></div><div class="prod-spec"><div><label>Coverage</label><value>4–5 kg/m²</value></div><div><label>Pack</label><value>20 kg</value></div><div><label>Open Time</label><value>20 min</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+          <div class="prod-card"><div class="prod-top"><span class="tag">Tile &amp; Grout</span><span class="code">BS-408</span><h3>GroutSeal Epoxy</h3><p>Chemical-resistant epoxy grout for kitchens, labs and heavy-traffic tiled floors.</p></div><div class="prod-spec"><div><label>Coverage</label><value>Varies</value></div><div><label>Pack</label><value>5 kg kit</value></div><div><label>Cure</label><value>48 hrs</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+        </div>
+      </div>
+
+      <div class="catblock" id="flooring">
+        <div class="catblock-head"><h3>Epoxy &amp; Industrial Flooring</h3><span>BS-500 SERIES</span></div>
+        <div class="prod-grid">
+          <div class="prod-card"><div class="prod-top"><span class="tag">Flooring</span><span class="code">BS-501</span><h3>DuraFloor Epoxy</h3><p>Self-levelling epoxy floor topping for warehouses and industrial production floors.</p></div><div class="prod-spec"><div><label>Thickness</label><value>2–4 mm</value></div><div><label>Pack</label><value>20 kg kit</value></div><div><label>Traffic</label><value>7 days</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+          <div class="prod-card"><div class="prod-top"><span class="tag">Flooring</span><span class="code">BS-510</span><h3>ArmorTop PU</h3><p>Polyurethane floor coating with high abrasion and chemical resistance for factories.</p></div><div class="prod-spec"><div><label>Thickness</label><value>0.3–0.5 mm</value></div><div><label>Pack</label><value>10 kg kit</value></div><div><label>Traffic</label><value>3 days</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+        </div>
+      </div>
+
+      <div class="catblock" id="repair">
+        <div class="catblock-head"><h3>Repair &amp; Rehabilitation Mortars</h3><span>BS-600 SERIES</span></div>
+        <div class="prod-grid">
+          <div class="prod-card"><div class="prod-top"><span class="tag">Repair Mortar</span><span class="code">BS-601</span><h3>RepairCrete</h3><p>Fibre-reinforced structural repair mortar for spalled concrete and rebar exposure.</p></div><div class="prod-spec"><div><label>Layer</label><value>10–50 mm</value></div><div><label>Pack</label><value>25 kg</value></div><div><label>Strength</label><value>45 MPa</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+          <div class="prod-card"><div class="prod-top"><span class="tag">Repair Mortar</span><span class="code">BS-609</span><h3>AnchorGrout NS</h3><p>Non-shrink, high-flow cementitious grout for baseplates, anchors and bearings.</p></div><div class="prod-spec"><div><label>Flow</label><value>Free-flow</value></div><div><label>Pack</label><value>25 kg</value></div><div><label>Strength</label><value>60 MPa</value></div></div><div class="prod-foot"><span style="font-size:12px;color:var(--sub);">In Stock</span><a data-goto="contact">Request TDS →</a></div></div>
+        </div>
+      </div>
+
+      <div class="catalog-cta">
+        <a data-goto="contact" class="btn btn-amber">Request Full Product Catalog (PDF)</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<main id="page-about" class="page">
+
+  <div class="pagebanner">
+    <div class="container">
+      <span class="crumb">BS · COMPANY PROFILE</span>
+      <h1>About BestSeal</h1>
+      <p>A construction chemicals manufacturer built around one job: keeping water, chemicals and wear out of the structures our customers build.</p>
+    </div>
+  </div>
+
+  <section class="block section-light">
+    <div class="container story-grid">
+      <div>
+        <div class="section-head" style="margin-bottom:24px;">
+          <div class="eyebrow">OUR STORY</div>
+          <h2 style="color:var(--charcoal);">From One Product to a Full Product Line</h2>
+        </div>
+        <p>BestSeal started as a single-product waterproofing workshop supplying local contractors. Over time, the same standard for batch consistency and technical support was extended into sealants, admixtures, tile-fixing systems, industrial flooring and repair mortars.</p>
+        <p>Today we manufacture across six coded product series, each backed by a technical data sheet, and supply both directly to project sites and through a nationwide dealer network.</p>
+        <div class="certs">
+          <span>ISO 9001:2015</span>
+          <span>Batch-Level QC</span>
+          <span>MSDS on Request</span>
+          <span>Field Technical Support</span>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item"><span class="yr">YEAR 1</span><h4>Founded as a Waterproofing Workshop</h4><p>Began manufacturing a single elastomeric waterproofing coating for local contractors.</p></div>
+        <div class="timeline-item"><span class="yr">YEAR 4</span><h4>Expanded into Sealants &amp; Admixtures</h4><p>Added PU sealants and superplasticizers as demand grew from ready-mix suppliers.</p></div>
+        <div class="timeline-item"><span class="yr">YEAR 9</span><h4>ISO 9001 Certification</h4><p>Formalized batch-level quality control across all product lines.</p></div>
+        <div class="timeline-item"><span class="yr">YEAR 12</span><h4>Launched Flooring &amp; Repair Mortar Lines</h4><p>Entered industrial flooring and structural rehabilitation with the BS-500 and BS-600 series.</p></div>
+        <div class="timeline-item"><span class="yr">TODAY</span><h4>300+ Dealer Partners Nationwide</h4><p>Six product series, 40+ SKUs, supplying contractors, dealers and infrastructure projects.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="statsbar">
+    <div class="container statsgrid">
+      <div><b>15+</b><span>Years in Chemicals</span></div>
+      <div><b>40+</b><span>Active Products</span></div>
+      <div><b>300+</b><span>Dealer Partners</span></div>
+      <div><b>1,000+</b><span>Sites Supplied</span></div>
+    </div>
+  </div>
+
+  <section class="block section-dark">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">HOW WE WORK</div>
+        <h2>What Sets Us Apart</h2>
+        <p>Four commitments that shape every batch we produce and every order we deliver.</p>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><span class="num">01</span><h3>Bulk &amp; B2B Pricing</h3><p>Tiered pricing for contractors, dealers and project-based bulk orders.</p></div>
+      <div class="why-card"><span class="num">02</span><h3>On-Site Technical Support</h3><p>Application guidance and troubleshooting from our field engineers.</p></div>
+      <div class="why-card"><span class="num">03</span><h3>Consistent Batch Quality</h3><p>ISO-certified production with batch-level quality control and traceability.</p></div>
+      <div class="why-card"><span class="num">04</span><h3>Nationwide Delivery</h3><p>Dispatch to project sites and dealer warehouses across the country.</p></div>
+    </div>
+  </section>
+
+  <div class="ctabanner">
+    <div class="container">
+      <h2>Want to Become a Dealer?</h2>
+      <p>We're expanding our dealer network in key cities. Get in touch to discuss partnership terms.</p>
+      <a data-goto="contact" class="btn btn-outline">Contact Our Team</a>
+    </div>
+  </div>
+</main>
+
+<main id="page-applications" class="page">
+
+  <div class="pagebanner">
+    <div class="container">
+      <span class="crumb">BS · WHERE OUR PRODUCTS ARE USED</span>
+      <h1>Applications</h1>
+      <p>From a single bathroom to a multi-storey basement, the right BestSeal product depends on the site. Here's how our range maps to real project types.</p>
+    </div>
+  </div>
+
+  <section class="block section-light" style="padding-bottom:0;">
+    <div class="container" style="margin-bottom:0;">
+      <div class="section-head">
+        <div class="eyebrow">RESIDENTIAL &amp; COMMERCIAL</div>
+        <h2 style="color:var(--charcoal);">Buildings</h2>
+      </div>
+    </div>
+    <div class="app-detail">
+      <div class="app-detail-card"><span class="idx">01 / ROOFS &amp; TERRACES</span><h3>Roofs &amp; Terraces</h3><p>Exposed roof slabs and terraces need a UV-stable, crack-bridging membrane that can handle standing water and thermal movement without losing adhesion.</p><div class="usedwith"><span>BS-101</span><span>BS-114</span></div></div>
+      <div class="app-detail-card"><span class="idx">02 / BASEMENTS</span><h3>Basements &amp; Foundations</h3><p>Below-grade structures face constant hydrostatic pressure. Crystalline and bituminous systems seal the concrete itself rather than just coating the surface.</p><div class="usedwith"><span>BS-108</span><span>BS-114</span><span>BS-601</span></div></div>
+      <div class="app-detail-card"><span class="idx">03 / BATHROOMS &amp; WET AREAS</span><h3>Bathrooms &amp; Wet Areas</h3><p>Small, high-frequency wet areas need fast-curing waterproofing under tile, plus chemical-resistant grout that won't stain or crack over time.</p><div class="usedwith"><span>BS-108</span><span>BS-401</span><span>BS-408</span></div></div>
+      <div class="app-detail-card"><span class="idx">04 / FACADES &amp; GLAZING</span><h3>Facades &amp; Glazing</h3><p>Movement joints and glazing lines need sealants rated for building movement and weather exposure without yellowing or losing elasticity.</p><div class="usedwith"><span>BS-205</span><span>BS-220</span></div></div>
+    </div>
+  </section>
+
+  <section class="block section-light">
+    <div class="container" style="margin-bottom:0;">
+      <div class="section-head">
+        <div class="eyebrow">INDUSTRIAL &amp; INFRASTRUCTURE</div>
+        <h2 style="color:var(--charcoal);">Heavy-Duty Sites</h2>
+      </div>
+    </div>
+    <div class="app-detail">
+      <div class="app-detail-card"><span class="idx">05 / INDUSTRIAL FLOORS</span><h3>Industrial &amp; Warehouse Floors</h3><p>Forklift traffic, chemical spills and constant abrasion call for self-levelling epoxy or PU floor systems that cure fast enough to limit production downtime.</p><div class="usedwith"><span>BS-501</span><span>BS-510</span></div></div>
+      <div class="app-detail-card"><span class="idx">06 / READY-MIX &amp; PRECAST</span><h3>Ready-Mix &amp; Precast Plants</h3><p>Admixtures control workability, set time and cold-weather performance at scale, keeping every batch within spec from mixer to pour.</p><div class="usedwith"><span>BS-301</span><span>BS-309</span><span>BS-315</span></div></div>
+      <div class="app-detail-card"><span class="idx">07 / BRIDGES &amp; INFRASTRUCTURE</span><h3>Bridges &amp; Infrastructure</h3><p>Bearings, baseplates and structural repairs on bridges and public infrastructure need non-shrink grouts and fibre-reinforced repair mortars built for long service life.</p><div class="usedwith"><span>BS-601</span><span>BS-609</span></div></div>
+      <div class="app-detail-card"><span class="idx">08 / STRUCTURAL REHABILITATION</span><h3>Structural Rehabilitation</h3><p>Ageing concrete with spalling or exposed rebar needs a repair system that restores structural strength, not just cosmetic appearance.</p><div class="usedwith"><span>BS-601</span><span>BS-212</span></div></div>
+    </div>
+  </section>
+
+  <div class="ctabanner">
+    <div class="container">
+      <h2>Not Sure Which Product Fits Your Site?</h2>
+      <p>Describe your project and our technical team will recommend the right BestSeal system.</p>
+      <a data-goto="contact" class="btn btn-outline">Talk to Our Technical Team</a>
+    </div>
+  </div>
+</main>
+
+<main id="page-contact" class="page">
+
+  <div class="pagebanner">
+    <div class="container">
+      <span class="crumb">BS · GET IN TOUCH</span>
+      <h1>Contact Us</h1>
+      <p>Tell us what you're building and how much you need. Our technical team will respond with pricing, availability and application guidance.</p>
+    </div>
+  </div>
+
+  <section class="block section-light">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <h2>BestSeal</h2>
+          <p>Construction chemicals manufacturer serving contractors, dealers and infrastructure projects nationwide.</p>
+          <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><div><label>Sales &amp; Technical Helpline</label><b>0312-4271163</b></div></div>
+          <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg><div><label>Email</label><b style="font-size:14px;">sales@bestseal.com</b></div></div>
+          <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div><label>Head Office &amp; Plant</label><b style="font-size:14px;">Industrial Estate, Pakistan</b></div></div>
+          <div class="contact-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div><label>Hours</label><b style="font-size:14px;">Mon–Sat, 9:00–18:00</b></div></div>
+        </div>
+        <div class="contact-form">
+          <h3>PRODUCT INQUIRY FORM</h3>
+          <form onsubmit="event.preventDefault(); this.reset(); document.getElementById('formMsg').style.display='block';">
+            <div class="form-row">
+              <div class="form-field"><label>Full Name</label><input type="text" required></div>
+              <div class="form-field"><label>Company Name</label><input type="text"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-field"><label>Phone</label><input type="tel" required></div>
+              <div class="form-field"><label>City</label><input type="text"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-field full">
+                <label>Product Category</label>
+                <select>
+                  <option>Waterproofing Coatings</option>
+                  <option>Sealants &amp; Adhesives</option>
+                  <option>Concrete Admixtures</option>
+                  <option>Tile Fixing &amp; Grouts</option>
+                  <option>Epoxy &amp; Industrial Flooring</option>
+                  <option>Repair &amp; Rehabilitation Mortars</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field full">
+                <label>Quantity Required / Message</label>
+                <textarea placeholder="e.g. 200 bags for a 3-storey basement waterproofing project"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-amber">Send Inquiry</button>
+            <p id="formMsg" style="display:none;margin-top:12px;font-size:13px;color:var(--steel);font-weight:600;">Thanks — your inquiry has been noted. Our team will call you at the number provided.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-text">BEST<span style="color:var(--amber);">SEAL</span></div>
+        <p>Manufacturer of construction chemicals — waterproofing, sealants, admixtures, tile fixing and industrial flooring systems.</p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a data-goto="products" data-cat="waterproofing">Waterproofing</a></li>
+          <li><a data-goto="products" data-cat="sealants">Sealants &amp; Adhesives</a></li>
+          <li><a data-goto="products" data-cat="admixtures">Admixtures</a></li>
+          <li><a data-goto="products" data-cat="flooring">Flooring Systems</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a data-goto="about">About Us</a></li>
+          <li><a data-goto="applications">Applications</a></li>
+          <li><a data-goto="products">Catalog</a></li>
+          <li><a data-goto="contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:0312427163">0312-4271163</a></li>
+          <li><a href="mailto:sales@bestseal.com">sales@bestseal.com</a></li>
+          <li>Mon–Sat, 9:00–18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BestSeal Construction Chemicals. All rights reserved.</span>
+      <span>Technical Data Sheets &amp; MSDS available on request.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function showPage(name, cat){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    const target = document.getElementById('page-'+name);
+    if(target) target.classList.add('active');
+
+    document.querySelectorAll('.navlink, .navlink-mobile').forEach(n=>{
+      n.classList.toggle('active', n.dataset.goto===name);
+    });
+
+    closeMobileNav();
+    window.scrollTo({top:0,behavior:'instant'});
+
+    if(name==='products'){
+      const chips = document.querySelectorAll('.chip');
+      const blocks = document.querySelectorAll('.catblock');
+      const selected = cat || 'all';
+      chips.forEach(c=>c.classList.toggle('active', c.dataset.cat===selected));
+      blocks.forEach(b=>{ b.style.display = (selected==='all' || b.id===selected) ? '' : 'none'; });
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    const el = e.target.closest('[data-goto]');
+    if(el){
+      e.preventDefault();
+      showPage(el.dataset.goto, el.dataset.cat);
+    }
+  });
+
+  document.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      const chips = document.querySelectorAll('.chip');
+      const blocks = document.querySelectorAll('.catblock');
+      chips.forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      const cat = chip.dataset.cat;
+      blocks.forEach(b=>{ b.style.display = (cat==='all' || b.id===cat) ? '' : 'none'; });
+    });
+  });
+
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+
+  function closeMobileNav(){
+    hamburgerBtn.classList.remove('open');
+    hamburgerBtn.setAttribute('aria-expanded','false');
+    mobileNav.classList.remove('open');
+  }
+
+  hamburgerBtn.addEventListener('click', ()=>{
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburgerBtn.classList.toggle('open', isOpen);
+    hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  showPage('home');
+</script>
+
+</body>
+</html>
